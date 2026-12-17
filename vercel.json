@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "_site",
+  "rewrites": [
+    { "source": "/api/access-requests", "destination": "https://studio.colater.com/api/access-requests" }
+  ]
+}

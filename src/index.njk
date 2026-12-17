@@ -1,14 +1,74 @@
 ---
-layout: layouts/page.njk
-title: "Colater — AI-Powered Design Agency for Startups"
-description: "One senior designer + six AI agents. Agency-level brand identity, product design, and web development at startup-friendly pricing. From $500 per project."
+title: "Colater — Sign in or request access"
+description: "Agentic AI that helps you define your positioning, create professional visual assets, and keep every touchpoint on-brand."
+stickers:
+  - [touch-grass, 5, 35, 16, -5]
+  - [dnce, 24, 27, 7.6, 0]
+  - [cat, 46, 13, 13, 7]
+  - [thats-nuts, 64, 18, 9.8, 5]
+  - [cyanotype, 78, 21, 12, -5]
+  - [vietnamese-coffee, 96, 46, 12, 7]
+  - [pk-asterisks, 79, 85, 18, -8]
+  - [hk-cab, 34, 90, 23, -6]
+  - [cool-beans, 14, 78, 8.5, -5]
+  - [mango-sticky, 9, 57, 10.5, 4]
+  - [plant, 83, 60, 10, 5]
 ---
-{% include "components/hero.njk" %}
-{% include "components/concierge.njk" %}
-{% include "components/problem.njk" %}
-{% include "components/agents.njk" %}
-{% include "components/how-it-works.njk" %}
-{% include "components/services.njk" %}
-{% include "components/pricing.njk" %}
-{% include "components/faq.njk" %}
-{% include "components/final-cta.njk" %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="Colater">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="https://colater.com/">
+  <link rel="canonical" href="https://colater.com/">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="apple-touch-icon" href="/images/apple-icon.png">
+  <link rel="stylesheet" href="/css/landing.css">
+  <script src="/js/landing.js" defer></script>
+</head>
+<body>
+  <main class="page" data-open="false">
+    <div class="stickers" aria-hidden="true">
+      {% for name, x, y, w, r in stickers %}
+        <div class="sticker" style="--x:{{ x }}%; --y:{{ y }}%; --w:{{ w }}vw; --r:{{ r }}deg">
+          <img src="/images/stickers/{{ name }}.webp" alt="" draggable="false">
+        </div>
+      {% endfor %}
+      <div class="note">Welcome to Colater! Bring your brand guidelines. We’ll help you put them to work.</div>
+    </div>
+    <div class="content">
+      <div class="hero">
+        <div class="typing" aria-hidden="true">
+          <div class="avatar"><span></span></div>
+          <div class="bubble"><i></i><i></i><i></i></div>
+        </div>
+        <h1><span>@colater</span> make me<br><span class="example">an event poster</span></h1>
+      </div>
+      <p class="prompt">Already have access?</p>
+      <a class="action" href="https://studio.colater.com/">Open Studio</a>
+      <div>
+        <button type="button" class="toggle" aria-controls="request" aria-expanded="false" hidden>Request access</button>
+        <noscript><a href="https://studio.colater.com/">Request access in Studio</a></noscript>
+      </div>
+      <section id="request" hidden>
+        <form action="/api/access-requests" method="post">
+          <input name="website" hidden tabindex="-1" autocomplete="off">
+          <label>Email address
+            <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@brand.com">
+          </label>
+          <label>Tell me about your brand
+            <textarea name="brand" required maxlength="1200" rows="3" placeholder="What do you make, and what would you like to design?"></textarea>
+          </label>
+          <p role="alert"></p>
+          <button class="action" type="submit">Send request</button>
+        </form>
+        <p role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
