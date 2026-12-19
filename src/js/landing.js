@@ -1,19 +1,66 @@
-const page = document.querySelector('.page');
 const request = document.querySelector('#request');
-const toggle = document.querySelector('.toggle');
 const form = request.querySelector('form');
 const submit = form.querySelector('button');
 const error = form.querySelector('[role="alert"]');
 
-toggle.hidden = false;
-toggle.addEventListener('click', () => {
-  const open = request.hidden;
-  request.hidden = !open;
-  page.dataset.open = String(open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? 'Close request form' : 'Request access';
-  if (open && !form.hidden) form.elements.email.focus();
-});
+for (const link of document.querySelectorAll('[data-request]')) {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    request.showModal();
+    if (!form.hidden) form.elements.email.focus();
+  });
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+}
+
+const briefs = document.querySelector('.briefs');
+briefs.hidden = false;
+const lessons = document.querySelectorAll('.lesson');
+for (const lesson of lessons) {
+  const approve = lesson.querySelector('button');
+  approve.hidden = false;
+  approve.addEventListener('click', () => {
+    const approved = lesson.classList.toggle('approved');
+    lesson.querySelector('strong').textContent = approved ? 'Added to the sample guide' : 'Suggested brand rule';
+    approve.textContent = approved ? 'Reset example' : 'Approve sample rule';
+  });
+}
+
+for (const [index, option] of briefs.querySelectorAll('button').entries()) {
+  option.addEventListener('click', () => {
+    lessons.forEach((lesson, i) => { lesson.hidden = i !== index; });
+    for (const button of briefs.querySelectorAll('button')) {
+      const selected = button === option;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  });
+}
+
+const sample = document.querySelector('#sample');
+sample.querySelector('.back').addEventListener('click', () => sample.close());
+for (const design of document.querySelectorAll('[data-sample]')) {
+  design.addEventListener('click', event => {
+    event.preventDefault();
+    const name = design.closest('article').getAttribute('aria-label');
+    sample.querySelector('h2').textContent = name + ' · ' + design.querySelector('span').firstChild.textContent.trim();
+    sample.querySelector('.prompt').textContent = design.dataset.followup;
+    const [identity, mockups] = sample.querySelectorAll('img');
+    identity.src = '/images/examples/' + design.dataset.sample + '-identity.webp';
+    identity.alt = name + ' brand kit';
+    mockups.src = design.href;
+    mockups.alt = name + ' on a printed cover, phone, business cards and sign';
+    sample.showModal();
+    sample.scrollTop = 0;
+  });
+}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -57,14 +104,3 @@ for (const sticker of document.querySelectorAll('.sticker')) {
     sticker.style.top = percent((event.clientY - box.top) / box.height);
   });
 }
-
-const example = document.querySelector('.example');
-const examples = [example.textContent, 'a launch video', 'a pitch deck', 'an Instagram story', 'a print invitation', 'a LinkedIn banner'];
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let index = 0;
-setInterval(() => {
-  if (motion.matches || document.hidden) return;
-  index = (index + 1) % examples.length;
-  example.textContent = examples[index];
-  example.animate([{ opacity: 0, transform: "translateY(.25em)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "ease-out" });
-}, 2700);

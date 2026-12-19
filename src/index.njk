@@ -1,18 +1,34 @@
 ---
-title: "Colater — Sign in or request access"
-description: "Agentic AI that helps you define your positioning, create professional visual assets, and keep every touchpoint on-brand."
-stickers:
-  - [touch-grass, 5, 35, 16, -5]
-  - [dnce, 24, 27, 7.6, 0]
-  - [cat, 46, 13, 13, 7]
-  - [thats-nuts, 64, 18, 9.8, 5]
-  - [cyanotype, 78, 21, 12, -5]
-  - [vietnamese-coffee, 96, 46, 12, 7]
-  - [pk-asterisks, 79, 85, 18, -8]
-  - [hk-cab, 34, 90, 23, -6]
-  - [cool-beans, 14, 78, 8.5, -5]
-  - [mango-sticky, 9, 57, 10.5, 4]
-  - [plant, 83, 60, 10, 5]
+title: "Colater — Collaborate on brand assets with your team and agents"
+description: "Bring your brand into Colater. Create, refine and share social media posts, print designs, motion graphics and more with your team and AI agents."
+examples:
+  - name: Odd Shapes
+    label: Art workshops
+    comment: "The faces are getting lost on small screens. Can we use just one character for the profile picture?"
+    rule: "Use a single character for profile pictures. Save the full cast for posters and covers."
+    brief: "We run weekend art workshops for kids and parents. Give Odd Shapes a bright, playful poster that older kids would love too."
+    directions:
+      - [13a, Balancing act, "Faces built from colourful geometric blocks", "Keep the little faces. Can we put them on the workshop guide and a sign for the door?"]
+      - [13b, Off the page, "A smiling yellow star draws a line across a blue poster", "I like the star. Let’s make it our mascot on the cover and the phone invite."]
+      - [13c, The odd couple, "Two oversized shapes look at each other on pink", "Keep the pink and the staring eyes. Show me how they work on a sign and stationery."]
+  - name: Second Helpings
+    label: Food magazine
+    comment: "I want the food to be the first thing you see. Can we leave the headlines off the illustration?"
+    rule: "Keep cover headlines outside the main food illustration."
+    brief: "Second Helpings is a magazine about home cooking. Make the cover feel like a story from someone’s kitchen."
+    directions:
+      - [03a, The best one, "Illustrated tomatoes under a narrow black masthead", "Keep the tomato red. Let’s see that cover in print and on a phone."]
+      - [03b, Table for one, "Two fried eggs in a pan over a yellow checkered tablecloth", "Take the yellow checks and big blue type onto our cards and the launch poster."]
+      - [03c, Night shift, "A fork twirls spaghetti under a delicate italic masthead", "I like the handwritten feel. Show me that lettering on the cover and cards."]
+  - name: Matchline
+    label: Freight software
+    comment: "It’s hard to spot the mistake. Can we highlight only the duplicate charge?"
+    rule: "Highlight the duplicate charge and keep the original amount in the regular text colour."
+    brief: "Matchline catches duplicate freight charges. Show finance teams how it works in one glance, without using a robot."
+    directions:
+      - [21a, Ghost shipment, "One orange shipping container and a repeated charge", "Keep the container and that safety orange. Show me a campaign built around them."]
+      - [21b, The second line, "An invoice with a duplicate line highlighted in bright yellow", "The highlighted row explains it. Keep that and show me the mobile version."]
+      - [21c, Paper trail, "A green freight truck above two lines in an illustrated ledger", "The truck feels familiar. Carry that ledger look through to print and stationery."]
 ---
 <!doctype html>
 <html lang="en">
@@ -21,54 +37,103 @@ stickers:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
-  <meta property="og:title" content="Colater">
+  <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="https://colater.com/">
   <link rel="canonical" href="https://colater.com/">
   <link rel="icon" href="/images/favicon.ico">
   <link rel="apple-touch-icon" href="/images/apple-icon.png">
+  <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/landing.css">
   <script src="/js/landing.js" defer></script>
 </head>
 <body>
-  <main class="page" data-open="false">
-    <div class="stickers" aria-hidden="true">
-      {% for name, x, y, w, r in stickers %}
-        <div class="sticker" style="--x:{{ x }}%; --y:{{ y }}%; --w:{{ w }}vw; --r:{{ r }}deg">
-          <img src="/images/stickers/{{ name }}.webp" alt="" draggable="false">
+  <header>
+    <a class="logo" href="/"><img src="/images/colater.png" alt="Colater" width="488" height="176"></a>
+    <nav>
+      <a href="https://studio.colater.com/">Open Studio <span aria-hidden="true">↗</span></a>
+      <a class="action" href="https://studio.colater.com/" data-request>Request access</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="sticker cat" src="/images/stickers/cat.webp" alt="" draggable="false">
+      <img class="sticker beans" src="/images/stickers/cool-beans.webp" alt="" draggable="false">
+      <h1>Collaborate on brand&nbsp;assets<br class="wide"> with your team and agents.</h1>
+      <p>Bring your brand into Colater to create, refine and share social media posts, print designs, motion graphics and more. Comment directly on designs and send your feedback to AI agents for the next version.</p>
+    </section>
+    <section aria-label="Try a sample brief" class="demo">
+      <div class="briefs" role="group" aria-label="Sample briefs" hidden>
+        {% for example in examples %}
+          <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="brief-{{ loop.index }}">{{ example.label }}</button>
+        {% endfor %}
+      </div>
+      {% for example in examples %}
+      <article id="brief-{{ loop.index }}" aria-label="{{ example.name }}" {% if not loop.first %}hidden{% endif %}>
+        <p class="prompt">{{ example.brief }}</p>
+        <div class="response">
+          <span class="avatar" aria-hidden="true"></span>
+          <p>Here are three directions for {{ example.name }}. Which one should we build on?</p>
         </div>
+        <div class="designs">
+          {% for id, name, alt, followup in example.directions %}
+          <a href="/images/examples/{{ id }}-mockups.webp" data-sample="{{ id }}" data-followup="{{ followup | escape }}" aria-haspopup="dialog">
+            <img src="/images/examples/{{ id }}-application.webp" width="800" height="1000" alt="{{ alt }}">
+            <span>{{ name }} <span aria-hidden="true">↗</span></span>
+          </a>
+          {% endfor %}
+        </div>
+      </article>
       {% endfor %}
-      <div class="note">Welcome to Colater! Bring your brand guidelines. We’ll help you put them to work.</div>
-    </div>
-    <div class="content">
-      <div class="hero">
-        <div class="typing" aria-hidden="true">
-          <div class="avatar"><span></span></div>
-          <div class="bubble"><i></i><i></i><i></i></div>
-        </div>
-        <h1><span>@colater</span> make me<br><span class="example">an event poster</span></h1>
-      </div>
-      <p class="prompt">Already have access?</p>
-      <a class="action" href="https://studio.colater.com/">Open Studio</a>
+    </section>
+    <section class="workflow">
       <div>
-        <button type="button" class="toggle" aria-controls="request" aria-expanded="false" hidden>Request access</button>
-        <noscript><a href="https://studio.colater.com/">Request access in Studio</a></noscript>
+        <h2>Always stay on brand.</h2>
+        <p>Colater’s brand engine treats your guidelines as a set of rules that grow with your brand. When a new situation comes up, Colater suggests a rule based on your team’s feedback.</p>
+        <p>Approve it once and Colater automatically updates your shared guide. Your team and agents can use it on the next design.</p>
+        <a class="action" href="https://studio.colater.com/" data-request>Request access</a>
       </div>
-      <section id="request" hidden>
-        <form action="/api/access-requests" method="post">
-          <input name="website" hidden tabindex="-1" autocomplete="off">
-          <label>Email address
-            <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@brand.com">
-          </label>
-          <label>Tell me about your brand
-            <textarea name="brand" required maxlength="1200" rows="3" placeholder="What do you make, and what would you like to design?"></textarea>
-          </label>
-          <p role="alert"></p>
-          <button class="action" type="submit">Send request</button>
-        </form>
-        <p role="status"></p>
-      </section>
-    </div>
+      {% for example in examples %}
+      <aside class="lesson" aria-label="{{ example.name }} sample rule" {% if not loop.first %}hidden{% endif %}>
+        <h3>{{ example.name }} · Example feedback</h3>
+        <p class="prompt">{{ example.comment }}</p>
+        <div class="rule">
+          <div class="response">
+            <span class="avatar" aria-hidden="true"></span>
+            <strong aria-live="polite">Suggested brand rule</strong>
+          </div>
+          <p>{{ example.rule }}</p>
+          <button type="button" hidden>Approve sample rule</button>
+        </div>
+      </aside>
+      {% endfor %}
+    </section>
   </main>
+  <dialog id="sample" aria-labelledby="sample-name">
+    <button class="close" aria-label="Close example">×</button>
+    <h2 id="sample-name"></h2>
+    <p class="prompt"></p>
+    <div class="kit">
+      <figure><img alt="" width="1200" height="900"><figcaption>Logo, type and colour</figcaption></figure>
+      <figure><img alt="" width="1200" height="1000"><figcaption>Print, mobile and stationery</figcaption></figure>
+    </div>
+    <button class="back">← Compare directions</button>
+  </dialog>
+  <dialog id="request" aria-labelledby="request-title">
+    <button class="close" aria-label="Close request form">×</button>
+    <h2 id="request-title">Request access</h2>
+    <form action="/api/access-requests" method="post">
+      <input name="website" hidden tabindex="-1" autocomplete="off">
+      <label>Email address
+        <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@brand.com">
+      </label>
+      <label>Tell us about your brand
+        <textarea name="brand" required maxlength="1200" rows="4" placeholder="What do you make, and what would you like to design?"></textarea>
+      </label>
+      <p role="alert"></p>
+      <button class="action" type="submit">Send request</button>
+    </form>
+    <p role="status"></p>
+  </dialog>
 </body>
 </html>
